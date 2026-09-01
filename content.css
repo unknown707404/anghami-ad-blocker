@@ -20,6 +20,19 @@ img[src*="PlusFeatures"] {
   visibility: hidden !important;
 }
 
+/* Collapse the banner's wrapper (link / container) so no empty gap remains.
+   Kept as a separate rule: :has() support varies, and one unsupported
+   selector in a comma list would invalidate the whole rule. */
+*:has(> #native-ad-banner),
+*:has(> img[src*="anghnewads.anghcdn.co"]),
+*:has(> img[src*="PlusFeatures"]) {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
 /* "Remove Ads" upsell button */
 a[href*="remove-ads"],
 a[href*="removeads"],
@@ -35,8 +48,31 @@ button[class*="remove-ads"],
   pointer-events: none !important;
 }
 
+/* Native DFP ad modal — exact structure from DevTools:
+   ngb-modal-window.native-dfp-ad-modal-holder > … > anghami-ads-modal
+   > #native-ad-container > #native-ad-video-container > img#native-ad-banner */
+ngb-modal-window.native-dfp-ad-modal-holder,
+ngb-modal-window[class*="native-dfp-ad"],
+[class*="native-dfp-ad"],
+anghami-ads-modal,
+#native-ad-container,
+#native-ad-video-container,
+#native-ad-remove-ad-button,
+#native-ad-close-ad-button,
+#native-ads-video-details {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
+
 /* Anghami custom ad components and containers */
 anghami-ads,
+anghami-ads-modal,
 [class*="anghami-ad"],
 [class*="anghami-ads"],
 [id*="anghami-ad"],
@@ -88,11 +124,33 @@ anghami-ads,
 }
 
 /* Angular modal popups used for ad/promo overlays */
-ngb-modal-window,
 ngb-modal-backdrop,
-.modal-backdrop {
+ngb-modal-backdrop.fade,
+ngb-modal-backdrop.fade.show,
+ngb-modal-backdrop.d-block,
+ngb-modal-window,
+ngb-modal-window.d-block,
+ngb-modal-window.d-block.fade,
+ngb-modal-window.d-block.fade.show,
+ngb-modal-window.fade.show,
+.modal-backdrop,
+.modal-backdrop.show,
+.modal-backdrop.d-block,
+.modal-backdrop.fade.show,
+.modal.d-block,
+.modal.fade.show,
+[role="dialog"][class*="ad"],
+[role="dialog"][class*="modal"],
+[aria-modal="true"][class*="ad"],
+[aria-modal="true"][class*="modal"] {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* Remove body scroll lock from ad modals */

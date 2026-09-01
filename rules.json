@@ -35,5 +35,34 @@
       "urlFilter": "*native-ad-banner*",
       "resourceTypes": ["image", "xmlhttprequest", "other"]
     }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*cast_sender*",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*ad-modal*",
+      "initiatorDomains": ["play.anghami.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "media"]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*promo*",
+      "initiatorDomains": ["play.anghami.com"],
+      "resourceTypes": ["image", "xmlhttprequest"]
+    }
   }
 ]

@@ -1,3 +1,4 @@
 _metadata/
 .vscode/
 .claude/
+*.zip
