@@ -30,7 +30,7 @@ One codebase and one manifest run unmodified on Chromium browsers and Firefox. T
 
 ## Features
 
-| | |
+| Feature | What it does |
 | --- | --- |
 | **Network blocking** | Ad CDN hosts, ad paths, promo images and ad-modal assets are blocked by declarative rules. |
 | **DOM cleanup** | Banners, promo and upgrade cards, leaderboard slots, third-party ad iframes and upsell buttons are removed, along with the wrapper that hosted them so no empty space is left. |
